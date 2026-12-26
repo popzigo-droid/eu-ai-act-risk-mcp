@@ -1,0 +1,28 @@
+{
+  "name": "eu-ai-act-risk-mcp",
+  "version": "1.0.0",
+  "description": "Deterministic EU AI Act (Regulation (EU) 2024/1689) risk classifier, Art. 50 transparency disclosure generator, Annex IV readiness auditor, and GPAI obligations checker MCP server for Cloudflare Workers.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "main": "src/worker.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/run_tests.mjs",
+    "check": "node --check src/worker.js && node --check src/classifier.js && node --check src/art50_disclosure.js && node --check src/annex4_checklist.js && node --check src/gpai_checker.js && node --check src/mcp_rpc.js && node --check src/billing.js && node --check src/security.js && node --check src/constants.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "eu-ai-act",
+    "regulation-2024-1689",
+    "annex-iv",
+    "article-50",
+    "gpai",
+    "cloudflare-workers",
+    "x402",
+    "compliance"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.pages.emavema-tools/eu-ai-act-risk-mcp",
+  "title": "EU AI Act Risk Classifier & Annex IV Audit MCP",
+  "description": "EU AI Act 2024/1689 risk classifier, Art. 50 disclosure & Annex IV audit MCP (not legal advice).",
+  "websiteUrl": "https://emavema-tools.pages.dev/",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://ema-eu-ai-act-risk-mcp.ema-eu-compliance-mcp.workers.dev/assets/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["512x512", "any"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ema-eu-ai-act-risk-mcp.ema-eu-compliance-mcp.workers.dev/mcp"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Cloudflare Worker configuration for eu-ai-act-risk-mcp
+# Zero secrets are stored here. Configure optional secrets via:
+#   npx wrangler secret put IP_HASH_SALT
+#   npx wrangler secret put GATEWAY_INTERNAL_SECRET
+name = "ema-eu-ai-act-risk-mcp"
+main = "src/worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+# Non-secret public runtime variables only.
+[vars]
+SERVICE_VERSION = "1.0.0"
+FREE_DAILY_LIMIT = "50"
+POLAR_ORG_ID = "b06ca757-41b6-4f2a-b198-c9b367f900c5"
+X402_PAY_TO = ""
+X402_PRICE_USDC_UNITS = "20000"
+X402_FACILITATOR_URL = "https://x402.org/facilitator"
+ALLOWED_ORIGINS = "*"
+
+# Optional KV namespace for globally consistent rate-limit counters and x402 replay protection.
+# Without KV, the Worker still enforces per-isolate metering and replay deduplication with zero setup.
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
